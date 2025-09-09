@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Age Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      background: #fff;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .left {
+      flex: 1;
+      background-color: #6a1b9a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .left h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .left img {
+      max-width: 250px;
+    }
+
+    .right {
+      flex: 1;
+      padding: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .emoji {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Side -->
+    <div class="left">
+      <h1>Age Calculator</h1>
+      <img src="https://cdn-icons-png.flaticon.com/512/3050/3050525.png" alt="Age Illustration">
+    </div>
+
+    <!-- Right Side -->
+    <div class="right">
+      <h2>Advanced Age Calculator</h2>
+      <input type="text" id="name" placeholder="Enter your name">
+      <input type="date" id="dob">
+      <button onclick="calculateAge()">Calculate Age</button>
+
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    function calculateAge() {
+      let name = document.getElementById("name").value.trim();
+      let dob = document.getElementById("dob").value;
+
+      if (!name || !dob) {
+        alert("Please enter both name and date of birth.");
+        return;
+      }
+
+      let birthDate = new Date(dob);
+      let today = new Date();
+
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // Day of week born
+      let weekdays = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      let bornDay = weekdays[birthDate.getDay()];
+
+      // Next birthday
+      let nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+      if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+      let diff = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+
+      // Show result
+      document.getElementById("result").innerHTML = `
+        <p><strong>Hello ${name}!</strong></p>
+        <p>🎂 You are <strong>${years} years, ${months} months, ${days} days</strong> old.</p>
+        <p>📅 You were born on a <strong>${bornDay}</strong>.</p>
+        <p>⏳ Your next birthday is in <strong>${diff} days</strong>.</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
